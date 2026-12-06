@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>定投计算器</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}
+button{margin-top:12px;padding:8px 16px}
+</style>
+</head>
+<body>
+<h1>定投分配计算器</h1>
+<p>输入每月投入金额和各类别的比例，自动算出每类投多少。</p>
+<label>每月投入金额：<input id="amount" type="number" value="1000"></label>
+<table>
+<tr><th>类别</th><th>比例 %</th><th>金额</th></tr>
+<tr><td>加密货币</td><td><input class="pct" type="number" value="30"></td><td class="out"></td></tr>
+<tr><td>指数ETF</td><td><input class="pct" type="number" value="50"></td><td class="out"></td></tr>
+<tr><td>基金</td><td><input class="pct" type="number" value="20"></td><td class="out"></td></tr>
+</table>
+<button onclick="calc()">计算</button>
+<p id="msg"></p>
+<script>
+function calc(){
+var total=parseFloat(document.getElementById('amount').value)||0;
+var pcts=document.querySelectorAll('.pct');
+var outs=document.querySelectorAll('.out');
+var sum=0;
+pcts.forEach(function(p){sum+=parseFloat(p.value)||0;});
+pcts.forEach(function(p,i){outs[i].textContent=(total*(parseFloat(p.value)||0)/100).toFixed(2);});
+document.getElementById('msg').textContent=(sum===100)?'':'注意：比例合计是 '+sum+'%，不是 100%。';
+}
+calc();
+</script>
+</body>
+</html>
